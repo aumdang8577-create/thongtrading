@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  trading-bot:
+    build: .
+    container_name: algo-trading-engine
+    restart: always # สั่งให้รันอัตโนมัติ 24/7 แม้ว่าเซิร์ฟเวอร์จะ Restart
+    volumes:
+      # Mount โฟลเดอร์ data/ และ state.json เข้าเครื่อง Host เพื่อเก็บประวัติ
+      - ./data:/app/data
+      - ./state.json:/app/state.json
+      - ./config.json:/app/config.json
+    environment:
+      - TZ=Asia/Bangkok # ตั้ง Timezone ให้เป็นไทย (สำคัญต่อการเก็บ Log)
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m" # หมุนเวียน Log ไม่ให้ดิสก์เต็ม
+        max-file: "3"

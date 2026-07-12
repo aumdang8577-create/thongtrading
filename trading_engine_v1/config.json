@@ -1,0 +1,22 @@
+{
+    "exchange": {
+        "id": "binance",
+        "api_key": "YOUR_API_KEY",
+        "secret_key": "YOUR_SECRET_KEY"
+    },
+    "trading": {
+        "symbol": "BTC/USDT",
+        "timeframe": "1h",
+        "limit": 500
+    },
+    "strategy": {
+        "ema_window": 200,
+        "rsi_window": 14,
+        "rsi_oversold": 30,
+        "rsi_overbought": 70
+    },
+    "risk_management": {
+        "max_drawdown_limit": 0.20,
+        "risk_per_trade": 0.02
+    }
+}

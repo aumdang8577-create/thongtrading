@@ -1,0 +1,49 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = 5
+}
+
+model User {
+  id         String      @id @default(uuid())
+  email      String      @unique
+  name       String?
+  createdAt  DateTime    @default(now())
+  watchlists Watchlist[]
+}
+
+model Watchlist {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  symbol    String
+  name      String?
+  assetType String   // STOCK, GOLD, FOREX
+  createdAt DateTime @default(now())
+
+  @@unique([userId, symbol])
+}
+
+model MarketDataCache {
+  symbol        String   @id
+  name          String?
+  assetType     String   // STOCK, GOLD, FOREX
+  price         Float
+  changePercent Float
+  detailsJson   String   // Extra details (high, low, volume, etc.) stored as JSON string
+  lastUpdated   DateTime @default(now()) @updatedAt
+}
+
+model SentimentData {
+  id             String   @id @default(uuid())
+  source         String   // PANTIP, TWITTER
+  keyword        String
+  sentimentScore Float    // -1 (negative) to +1 (positive)
+  fearGreedIndex Float    // 0 to 100
+  rawContent     String?
+  timestamp      DateTime @default(now())
+}

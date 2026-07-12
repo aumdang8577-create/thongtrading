@@ -1,0 +1,5 @@
+vectorbt
+pandas
+yfinance
+ccxt
+pandas_ta

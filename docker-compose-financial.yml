@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  financial-backend:
+    build:
+      context: ./financial-backend
+      dockerfile: Dockerfile
+    container_name: financial-api
+    ports:
+      - "8000:8000"
+    restart: always
+
+  financial-frontend:
+    build:
+      context: ./financial-frontend
+      dockerfile: Dockerfile
+    container_name: financial-web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - financial-backend
+    restart: always
