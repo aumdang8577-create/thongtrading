@@ -3,6 +3,9 @@
 **/.venv/
 **/*.pyc
 **/dev.db
+**/*.db
+**/*.db-wal
+**/*.db-shm
 **/state_test.json
 **/state.json
 **/*.csv
@@ -15,6 +18,7 @@
 **/out/
 **/build/
 .env*
+!.env.example
 .DS_Store
 *.exe
 *.zip

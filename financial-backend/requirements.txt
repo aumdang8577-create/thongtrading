@@ -1,8 +1,12 @@
 fastapi
-uvicorn
+uvicorn[standard]
 prisma
 yfinance
 beautifulsoup4
 requests
 pandas
+numpy
+ccxt
+websockets
 python-multipart
+httpx

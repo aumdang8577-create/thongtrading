@@ -3,20 +3,34 @@ version: '3.8'
 services:
   financial-backend:
     build:
-      context: ./financial-backend
-      dockerfile: Dockerfile
-    container_name: financial-api
+      context: .
+      dockerfile: ./financial-backend/Dockerfile
+    container_name: daytrade-api
     ports:
       - "8000:8000"
-    restart: always
+    volumes:
+      - ./trading_engine_v1/data:/app/data
+    environment:
+      - DAYTRADE_DB_PATH=/app/data/daytrade.db
+      - SCAN_INTERVAL_SECONDS=${SCAN_INTERVAL_SECONDS:-30}
+      - LIVE_TRADING_ENABLED=${LIVE_TRADING_ENABLED:-false}
+      - BINANCE_TESTNET_API_KEY=${BINANCE_TESTNET_API_KEY:-}
+      - BINANCE_TESTNET_SECRET=${BINANCE_TESTNET_SECRET:-}
+      - BINANCE_API_KEY=${BINANCE_API_KEY:-}
+      - BINANCE_SECRET=${BINANCE_SECRET:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    restart: unless-stopped
 
   financial-frontend:
     build:
       context: ./financial-frontend
       dockerfile: Dockerfile
-    container_name: financial-web
+    container_name: daytrade-web
     ports:
       - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     depends_on:
       - financial-backend
-    restart: always
+    restart: unless-stopped
